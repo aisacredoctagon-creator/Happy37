@@ -1411,6 +1411,7 @@ export function createStreet({ renderer, canvas, ui, onDone }) {
     el.style.opacity = String(opacity);
     el.style.transform =
       `translate3d(${(sx - bw / 2).toFixed(1)}px, ${(sy + foot * baseH * s - baseH).toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+    return { tx: sx - bw / 2, ty: sy + foot * baseH * s - baseH, s, bw, baseH, tilt };
   }
   // Laporkan kecepatan Gasing (relatif kamera) supaya badannya menghadap arah gerak. Lompatan posisi (spawn/reset) diabaikan.
   const mv = { x: null, z: null, t: 0 };
@@ -1427,12 +1428,34 @@ export function createStreet({ renderer, canvas, ui, onDone }) {
     }
     mv.x = x; mv.z = z; mv.t = t;
   }
+  // Tiang lampu jalan ada di 3D (z = CURB_Z − 0.35, lebih dekat ke kamera daripada jalur Gasing z ≤ 2.7), sedangkan Gasing = elemen DOM di atas canvas → selalu
+  // tampak di depan tiang. Supaya Gasing lewat DI BELAKANG tiang: bagian elemen Gasing yang tertimpa batang tiang dilubangi dengan clip-path (evenodd),
+  // dihitung tiap frame dari proyeksi batang tiang (dasar → y 3,2) dan dipetakan ke koordinat lokal elemen (kebalikan translate·rotate·scale).
+  const LAMP_XS = [-5.6, 6.8, 16, -16], LAMP_Z = CURB_Z - 0.35, LAMP_R = [0.075, 0.05], LAMP_TOP = 3.2;
+  const lampPt = new THREE.Vector3();
+  function occludeByLamps(m) {
+    if (!actor) return;
+    let holes = '';
+    if (A.z < LAMP_Z - 0.15 && A.fade > 0) {
+      const ca = Math.cos((m.tilt * Math.PI) / 180), sa = Math.sin((m.tilt * Math.PI) / 180);
+      const ox = m.bw / 2, oy = m.baseH;
+      const loc = (x, y) => { const dx = (x - m.tx - ox) / m.s, dy = (y - m.ty - oy) / m.s; return `${(ox + dx * ca + dy * sa).toFixed(1)} ${(oy - dx * sa + dy * ca).toFixed(1)}`; };
+      for (const lx of LAMP_XS) {
+        if (Math.abs(lx - A.x) > 2.5) continue;
+        const b = projectPoint(lampPt.set(lx, 0, LAMP_Z)), t = projectPoint(lampPt.set(lx, LAMP_TOP, LAMP_Z));
+        const rb = LAMP_R[0] * b.px, rt = LAMP_R[1] * t.px;
+        holes += ` M${loc(b.sx - rb, b.sy)} L${loc(t.sx - rt, t.sy)} L${loc(t.sx + rt, t.sy)} L${loc(b.sx + rb, b.sy)} Z`;
+      }
+    }
+    actor.style.clipPath = holes ? `path(evenodd, 'M-9999 -9999 H9999 V9999 H-9999 Z${holes}')` : '';
+  }
   function placeActor(t) {
     if (!actor) return;
     reportMove(A.x, A.z, t);
     const tilt = A.walking ? Math.sin(t * 7.5) * 2.2 : 0;
     const y = A.z < WALL_Z + 2.2 ? DOOR.y : 0;       // di teras sedikit lebih tinggi
-    standAt(actor, pw.set(A.x, y, A.z), ACTOR_H, 1000 / 1193, ACTOR_FOOT, tilt, A.fade);
+    const pose = standAt(actor, pw.set(A.x, y, A.z), ACTOR_H, 1000 / 1193, ACTOR_FOOT, tilt, A.fade);
+    occludeByLamps(pose);
     // gelembung pikiran di KANAN-ATAS Gasing (pindah ke kiri-atas bila tidak muat), jarak GAP px; ekor menunjuk ke Gasing,
     // awan tidak menyentuh maskot, dan seluruhnya dijepit di dalam layar. Dihitung ulang tiap frame → benar saat resize / Gasing bergerak.
     if (A.bubble > 0.001) {
