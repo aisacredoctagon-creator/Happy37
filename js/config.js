@@ -46,7 +46,7 @@ export const CONFIG = {
   },
 
   // 9 bagian kereta (Scene 6–8). `name` = nama bagian (petunjuk hover), `division` = judul surat (font Tenor Sans),
-  // `tagline` = kata kunci opsional di bawah judul, `messages` = ucapan per orang ({ author: Cormorant Garamond Bold,
+  // `messages` = ucapan per orang ({ author: Cormorant Garamond Bold,
   // text: Cormorant Garamond Regular }), `closing` = kalimat penutup opsional. Urutan array = urutan bagian (jangan diubah).
   parts: [
     { id: 'loco-roof', name: 'Atap Lokomotif', division: 'Finance',
@@ -65,7 +65,7 @@ export const CONFIG = {
         { author: 'John', text: 'Selamat ulang tahun, Bapak. Semoga selalu diberikan kesehatan, umur panjang, kebahagiaan, dan hati yang penuh sukacita. Sukses dan bahagia selalu' },
       ] },
 
-    { id: 'car2-roof', name: 'Atap Gerbong 2', division: 'Formal Education', tagline: 'Kebijaksanaan',
+    { id: 'car2-roof', name: 'Atap Gerbong 2', division: 'Formal Education',
       messages: [
         { author: 'Ekklesia', text: 'Selamat ulang tahun Bapak ATH, semoga panjang umur, sehat selalu, ditambahkan hikmat dan kebijaksanaannya dalam memimpin Gasing Academy untuk lebih maju lagi. Tuhan memberkati selalu.' },
         { author: 'Hana', text: 'Semoga menjadi inspirasi untuk kemajuan Gasing Academy' },
@@ -74,14 +74,14 @@ export const CONFIG = {
         { author: 'Mega', text: 'Semoga sehat selalu, panjang umur dan memimpin Gasing menjadi lebih baik lagi.' },
       ] },
 
-    { id: 'loco-body', name: 'Badan Lokomotif', division: 'Advance', tagline: 'PILAR',
+    { id: 'loco-body', name: 'Badan Lokomotif', division: 'Advance',
       messages: [
         { author: 'Maya', text: 'Happy Birthday, Pak Bram! May God continue to bless you with wisdom and grace, and may your presence continue to inspire and strengthen those around you.' },
         { author: 'Ajeng', text: 'Terima kasih telah menjadi sosok yang tidak hanya menguatkan tim melalui kepemimpinan, tetapi juga menjadi tempat kami belajar, bertumbuh, dan menemukan arah dalam setiap perjalanan. Semoga Pak Bram senantiasa diberikan kesehatan dan kekuatan untuk terus menjadi pilar yang membawa banyak kebijaksanaan bagi orang-orang di sekitarnya.' },
         { author: 'Indra', text: 'Selamat ulang tahun, Pak Bram. Semoga senantiasa diberikan kesehatan, kebahagiaan, umur panjang, serta kesuksesan dan kelancaran dalam setiap langkah dan tanggung jawab. 🙏' },
       ] },
 
-    { id: 'car1-body', name: 'Badan Gerbong 1', division: 'Material Product', tagline: 'Transformatif',
+    { id: 'car1-body', name: 'Badan Gerbong 1', division: 'Material Product',
       messages: [
         { author: 'Gina', text: 'Selamat ulang tahun, Pak Bram! Sehat dan bahagia selalu, diberkahi setiap langkahnya, dilancarkan seluruh niat baiknya..' },
         { author: 'Icha', text: 'SELAMAT BERTAMBAH USIA PAK! Semoga diberkahi usia, rezeki dan setiap perjalanannya!!' },
@@ -90,7 +90,7 @@ export const CONFIG = {
         { author: 'Pak Isa', text: 'Selamat Ulang Tahun untuk pa Bram. Di berkahi usianya sepanjang hari dan selalu di beri rejeki, kesehatan. Stay cool & humble... Bahagia dunia dan akhirat' },
       ] },
 
-    { id: 'car2-body', name: 'Badan Gerbong 2', division: 'DGE', tagline: 'Excelsior!',
+    { id: 'car2-body', name: 'Badan Gerbong 2', division: 'DGE',
       messages: [
         { author: 'Nana', text: 'Selamat Ulang Tahun, Pak Bram! Semoga Pak Bram selalu diberikan kesehatan, kebahagiaan, dan semangat luar biasa untuk terus memimpin GASING Academy mewujudkan visi besarnya!' },
         { author: 'Billy', text: 'Selamat ulang tahun ke 37 Pak Bram, semoga diberi kesehatan dan terus menginspirasi banyak orang didalam dan diluar Gasing. God Bless.' },
@@ -107,13 +107,13 @@ export const CONFIG = {
         { author: 'Nia', text: 'Selamat ulang tahun, Pak! Semoga usia baru membawa lebih banyak kebahagiaan, kesehatan, dan kesuksesan, serta terus menjadi sosok pemimpin membawa perusahaan bertumbuh, juga menginspirasi karyawannya untuk ikut hebat bersama! 🎉🥳😂🎂🥳' },
       ] },
 
-    { id: 'car1-wheels', name: 'Roda Gerbong 1', division: 'Sosmed', tagline: 'Inspiring',
+    { id: 'car1-wheels', name: 'Roda Gerbong 1', division: 'Sosmed',
       messages: [
         { author: 'Clara', text: 'Selamat ulang tahun yang ke 37, Pak Bram! Semoga dengan bertambahnya usia, Bapak dilimpahi lebih banyak berkat, rejeki, kesuksesan, kebijaksanaan, kesehatan, dan umur yang panjang. Semoga semua urusan diperlancar dan dipermudah serta semua tujuan yang ditempuh bisa menjadi berkat bagi banyak orang. God bless always, Pak!' },
       ],
       closing: 'P.S: Umur Bapak sekarang adalah salah satu Pasangan 10 :D' },
 
-    { id: 'car2-wheels', name: 'Roda Gerbong 2', division: 'HR', tagline: 'Stewardship',
+    { id: 'car2-wheels', name: 'Roda Gerbong 2', division: 'HR',
       messages: [
         { author: 'Melisa', text: 'Selamat ulang tahun, Pak Bram.. Semoga selalu sehat, bahagia, dan dimudahkan dalam setiap langkah, terima kasih atas kepercayaan dan bimbingan yang Bapak berikan kepada saya selama ini, semoga di usia yang baru ini, semakin banyak hal baik dan momen bahagia bersama keluarga, GBU' },
         { author: 'Fey', text: 'Happy Birthday Pak Bram! Terima kasih telah menjadi leader yang luar biasa! Kiranya bahagia selalu, memiliki hati yang luas, memiliki jiwa pemimpin yang selalu tangguh & melayani, God Bless Pak - Mazmur 78:72' },

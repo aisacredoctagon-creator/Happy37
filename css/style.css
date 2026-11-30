@@ -310,7 +310,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Gasing berdiri di trotoar, di depan pintu kanan stasiun (x ≈ 905/1779) */
 .s0-gasing { position: absolute; will-change: transform; }   /* posisi/ukuran: style inline dari js/scene0.js (jangan pakai `translate` — GSAP menimpanya) */
 .s0-skyline-x { overflow: hidden; transform: scaleX(-1); }
-/* Indikator tap (js/scene0.js): ikon jari + 2 ripple berdenyut + teks, di jalan sisi kanan. Muncul (.is-on) setelah aset siap, hilang (.is-out) saat tap. 1cqw = 1% lebar panggung */
+/* Indikator tap (js/scene0.js): ikon jari + 2 ripple berdenyut + teks, di tengah panggung. Muncul (.is-on) setelah aset siap, hilang (.is-out) saat tap. 1cqw = 1% lebar panggung */
 .s0.is-armed { cursor: pointer; }
 .s0-tap {
   position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1cqw;
@@ -913,7 +913,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Dua tombol akhir ("Putar ulang" + "Lihat ucapan") simetris: tinggi, padding, jarak ikon–teks & rata tengah sama di semua ukuran window;
    ikon = set garis yang sama (stroke 2, 20×20, ujung bulat), warna ikut teks */
 .end-bar { align-items: stretch; }
-#endRestart { order: -1; }   /* urutan tampil: "Putar ulang" lalu "Lihat ucapan" */
+/* urutan tampil (kiri → kanan): "Ulangi Video", "Lihat Kereta Lagi" (hitam), "Mulai Dari Awal" (oranye) */
+.end-btn-orange { background: #ee7d12; box-shadow: 0 4px 0 #a9540a, 0 10px 24px rgba(0, 0, 0, .3); }
+.end-btn-orange:active { box-shadow: 0 1px 0 #a9540a, 0 6px 14px rgba(0, 0, 0, .3); }
 .end-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   box-sizing: border-box; min-height: 48px; padding: 0 24px; min-width: 168px; line-height: 1; white-space: nowrap;
@@ -921,14 +923,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .end-btn > span { display: block; }
 .end-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-/* "Mulai dari awal" (scene 10 putaran kedua): tombol sekunder outline, di tengah atas seperti .end-bar; tidak menutupi tombol "Tutup Koper" (bawah) maupun surat */
-.restart-btn.btn-outline {
+/* "Mulai dari awal" (scene 10 putaran kedua): tombol sekunder gaya .btn-ghost (abu transparan, sama dengan tombol sekunder scene 12), di tengah atas seperti .end-bar; tidak menutupi tombol "Tutup Koper" (bawah) maupun surat */
+.restart-btn.btn-ghost {
   position: fixed; top: calc(var(--hud-h) + var(--safe-t) + 8px); left: 50%; translate: -50% 0; z-index: 46;
-  background: rgba(27, 19, 14, .35); color: var(--cream); border: 2px solid rgba(246, 239, 226, .75);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .3); backdrop-filter: blur(4px);
 }
-.restart-btn.btn-outline:hover, .restart-btn.btn-outline:focus-visible { background: rgba(246, 239, 226, .16); border-color: var(--mustard); color: #fff; }
-.restart-btn.btn-outline:active { box-shadow: 0 1px 6px rgba(0, 0, 0, .3); }
 .restart-btn[hidden] { display: none; }
 @media (max-width: 480px) { .end-btn { min-width: 0; padding: 0 18px; flex: 1 1 0; } }
 

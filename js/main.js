@@ -21,7 +21,7 @@ const el = {
   action: $('actionBtn'), hint: $('hint'), counter: $('counter'),
   note: $('note'), noteTitle: $('noteTitle'), noteTagline: $('noteTagline'), noteBody: $('noteBody'), noteClose: $('noteClose'),
   flash: $('flash'), fader: $('fader'), confetti: $('confetti'),
-  endBar: $('endBar'), endWatch: $('endWatch'), endRestart: $('endRestart'),
+  endBar: $('endBar'), endWatch: $('endWatch'), endRestart: $('endRestart'), endStart: $('endStart'),
   start: $('start'), startBtn: $('startBtn'), startTitle: $('startTitle'),
   mute: $('muteBtn'), error: $('error'),
 };
@@ -128,7 +128,7 @@ function openNote(part, { engraved = false } = {}) {
 
 // Pop-up tombol akhir (scene 12 versi 3D): hanya muncul setelah video selesai / ditutup. "Ulangi video" memanggil onWatch() (zoom in + putar dari awal, lihat shop3d.js & tv-player.js); "Lihat ucapan" → scene 10
 let endWatchHandler = null;
-function showEnd(onWatch, label = 'Lihat ucapan') {
+function showEnd(onWatch, label = 'Lihat Kereta Lagi') {
   endWatchHandler = onWatch;
   el.endWatch.hidden = !onWatch;
   el.endRestart.hidden = !onWatch;   // "Ulangi video" butuh handler pemutaran
@@ -153,16 +153,21 @@ el.endRestart.addEventListener('click', () => { const play = endWatchHandler; if
 let fromGreeting = false;
 const restartBtn = $('restartBtn');
 function hideRestart() { restartBtn.hidden = true; }
-restartBtn.addEventListener('click', async () => {
-  if (restartBtn.disabled) return;
+let restarting = false;
+async function restartFromStart() {
+  if (restarting) return;
+  restarting = true;
   restartBtn.disabled = true;
+  el.endStart.disabled = true;
   audio.sfx('ui_click');
   fromGreeting = false;
   await fade(1, 'black', 0.4);
   const url = new URL(location.href);
   url.searchParams.delete('scene');
   location.href = url;
-});
+}
+restartBtn.addEventListener('click', restartFromStart);
+el.endStart.addEventListener('click', restartFromStart);   // tombol oranye di pop-up akhir (scene 12)
 
 /** Hapus confetti yang masih jatuh / tertunda (tween GSAP + elemen) — dipakai saat scene dibongkar. */
 function clearConfetti() {

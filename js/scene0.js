@@ -33,8 +33,8 @@ const layer = (cls, src, [x, y, w, hh], alt = '') =>
 // Plakat judul + tombol mulai: kanan atas, di antara pohon dan atap peron (posisi dari mock-up; rasio gambar tetap)
 const PLAQUE = [733, 50, 528, 259];   // 1200×589
 const BTN = [857, 310, 283, 73];      // 800×206
-// Indikator tap: di jalan sisi kanan, tempat bus nanti muncul
-const TAP = [900, 492, 300, 170];
+// Indikator tap: ukuran saja; posisinya diset di tengah layar oleh centerTap() di mountScene0
+const TAP = [0, 0, 300, 170];
 
 // Kereta: kotak diam di peron. Berangkat ke kanan sampai lewat tepi panggung,
 // datang lagi dari balik gedung stasiun (dinding kanan gedung setinggi kereta ada di x ≈ 730).
@@ -159,6 +159,18 @@ export function mountScene0(root, startBtn, { onStart } = {}) {
     layer('s0-tree-l s0-flip', S0.treeL, [0, -211, 451, 211]),
     bus);
   root.prepend(stage);
+
+  // Indikator tap tepat di tengah LAYAR (bukan tengah panggung): panggung dipotong "cover" & digeser ke area fokus, jadi pusat layar ≠ pusat panggung.
+  const centerTap = () => {
+    const sw = stage.offsetWidth, sh = stage.offsetHeight;
+    if (!sw || !sh) return;
+    tapHint.style.left = `${((root.clientWidth / 2 - stage.offsetLeft) / sw * 100).toFixed(3)}%`;
+    tapHint.style.top = `${((root.clientHeight / 2 - stage.offsetTop) / sh * 100).toFixed(3)}%`;
+    tapHint.style.transform = 'translate(-50%, -50%)';
+  };
+  centerTap();
+  const tapRO = new ResizeObserver(centerTap);
+  tapRO.observe(root);
 
   const ctx = gsap.context(() => {});
   const run = (fn) => ctx.add(fn);
@@ -399,5 +411,5 @@ export function mountScene0(root, startBtn, { onStart } = {}) {
     tapHint.classList.add('is-on');
   });
 
-  return { enter, introDone: introDonePromise, ready, destroy: () => { stopIntro(); disarm(); ctx.revert(); } };
+  return { enter, introDone: introDonePromise, ready, destroy: () => { tapRO.disconnect(); stopIntro(); disarm(); ctx.revert(); } };
 }
