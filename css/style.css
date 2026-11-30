@@ -921,7 +921,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-sizing: border-box; min-height: 48px; padding: 0 24px; min-width: 168px; line-height: 1; white-space: nowrap;
   font-size: clamp(15px, 1.6vw, 18px);
 }
-.end-btn > span { display: block; }
+.end-btn > span { display: block; word-spacing: .14em; }   /* jarak antar-kata sedikit lebih lega (spasi Fredoka sempit, "Ulangi Video" terasa rapat karena V) — sama untuk ketiga tombol */
 .end-ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* "Mulai dari awal" (scene 10 putaran kedua): tombol sekunder gaya .btn-ghost (abu transparan, sama dengan tombol sekunder scene 12), di tengah atas seperti .end-bar; tidak menutupi tombol "Tutup Koper" (bawah) maupun surat */
 .restart-btn.btn-ghost {

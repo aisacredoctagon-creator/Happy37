@@ -62,7 +62,7 @@ export const CONFIG = {
         { author: 'Asrida', text: 'Selamat ulang tahun, Bapak. Kiranya Tuhan senantiasa merajut setiap musim kehidupan dengan kasih karunia, menuntun setiap langkah dengan hikmat-Nya, dan menjadikan hidup Bapak berkat yang tak lekang oleh waktu.' },
         { author: 'Yoani', text: 'Selamat ulang tahun, Bapak. Semoga selalu diberikan kesehatan, umur panjang, kebahagiaan, dan hati yang penuh sukacita. Sukses dan bahagia selalu, Pak.' },
         { author: 'Joni', text: 'selamat ulang tahun pak Bram, panjang umur dan sehat selalu' },
-        { author: 'John', text: 'Selamat ulang tahun, Bapak. Semoga selalu diberikan kesehatan, umur panjang, kebahagiaan, dan hati yang penuh sukacita. Sukses dan bahagia selalu' },
+        { author: 'John', text: 'Selamat ulang tahun, Pak. Semoga selalu diberikan kesehatan, kebahagiaan, umur panjang, dan keberkahan, serta senantiasa dimudahkan dalam setiap urusan dan sukses dalam segala hal.' },
       ] },
 
     { id: 'car2-roof', name: 'Atap Gerbong 2', division: 'Formal Education',

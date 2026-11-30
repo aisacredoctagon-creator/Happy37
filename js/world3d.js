@@ -690,13 +690,13 @@ export function createWorld({ canvas, ui, onDone, onShopOpen, onStreetDone }) {
     state = 'busy';
     await flyTo({ name: 'lock' }, startPose ? 3.1 : 2.2, startPose ? 'power2.inOut' : 'power3.inOut');
     state = 'lock';
-    ui.hint('▲ / ▼ ketuk roda angka');
+    ui.hint('▲ / ▼ Ketuk roda angka');
   }
 
   function toParts() {
     state = 'parts';
     ui.setStage(6);
-    ui.counter(`${placedCount}/9 bagian terpasang`);
+    ui.counter(`${placedCount}/9 Bagian terpasang`);
     ui.hint(null);
   }
 
@@ -955,7 +955,7 @@ export function createWorld({ canvas, ui, onDone, onShopOpen, onStreetDone }) {
      Ketuk: muncul pop-up surat (judul + 8 kalimat, sama dengan tulisan terukir di scene 8). */
   const GLOW = new THREE.Color(0xb4601c);
   const GLOW_MAX = 0.55, LIFT = 0.09;
-  const HINT_TRAIN = '⟲ drag untuk memutar kereta';
+  const HINT_TRAIN = '⟲ Drag untuk memutar kereta';
   let hoverPart = null;
 
   // indeks bagian di bawah pointer (null kalau tidak ada)
@@ -998,7 +998,7 @@ export function createWorld({ canvas, ui, onDone, onShopOpen, onStreetDone }) {
       gsap.to(p.obj.position, { y: p.center.y + dy, duration: 0.3, ease: 'back.out(2)' });
       gsap.to(p.obj.scale, { x: s, y: s, z: s, duration: 0.3, ease: 'back.out(2)' });
     }
-    ui.hint(i !== null ? `✉ ${parts[i].cfg.division} — ketuk untuk membaca suratnya` : HINT_TRAIN);
+    ui.hint(i !== null ? `✉ ${parts[i].cfg.division} — Ketuk untuk membaca suratnya` : HINT_TRAIN);
   }
   async function openLetter(i) {
     const p = parts[i], e = epoch;
