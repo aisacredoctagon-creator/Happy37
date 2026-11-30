@@ -858,7 +858,22 @@ function buildUmbrellaStand() {
   return g;
 }
 
-function buildFrame(w, h, tex, frameMat = M.gilt) {
+const frameLoader = new THREE.TextureLoader();
+
+/** Muat foto ke bidang lukisan (cover: dipotong di tengah agar rasio bingkai terjaga, tidak gepeng). */
+function loadFramePhoto(pic, w, h, src) {
+  frameLoader.load(src, (t) => {
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    const ia = t.image.width / t.image.height, fa = w / h;
+    if (ia > fa) { t.repeat.set(fa / ia, 1); t.offset.set((1 - fa / ia) / 2, 0); }
+    else         { t.repeat.set(1, ia / fa); t.offset.set(0, (1 - ia / fa) / 2); }
+    pic.material.map = t;
+    pic.material.needsUpdate = true;
+  }, undefined, () => { /* gagal muat → tetap pakai lukisan prosedural */ });
+}
+
+function buildFrame(w, h, tex, frameMat = M.gilt, photo = null) {
   const g = new THREE.Group();
   const b = 0.07;
   put(g, box(w + 2 * b, b, 0.05, frameMat), 0, h / 2 + b / 2, 0);
@@ -868,6 +883,7 @@ function buildFrame(w, h, tex, frameMat = M.gilt) {
   const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
   pic.receiveShadow = true;
   put(g, pic, 0, 0, 0.015);
+  if (photo) loadFramePhoto(pic, w, h, photo);
   return g;
 }
 
@@ -954,11 +970,15 @@ export function createShop({ renderer, canvas, ui, caseRoot, onOpen }) {
     sign.position.set(1.4, 3.7, ROOM.back + 0.1);
     scene.add(sign);
 
+    // 4 bingkai dinding belakang berisi foto (dicocokkan menurut rasio: potret, lanskap, potret, persegi)
     const frames = [
-      [0.9, 1.15, 2, -0.5, 2.3], [1.25, 0.9, 5, 0.9, 2.5], [0.75, 0.95, 8, 2.225, 2.25], [0.6, 0.6, 14, 3.225, 2.65],
+      [0.9, 1.15, 2, -0.5, 2.3, 'assets/shop/frame-shinkansen.webp'],
+      [1.25, 0.9, 5, 0.9, 2.5, 'assets/shop/frame-gta.webp'],
+      [0.75, 0.95, 8, 2.225, 2.25, 'assets/shop/frame-ironman.webp'],
+      [0.6, 0.6, 14, 3.225, 2.65, 'assets/shop/frame-soto.webp'],
     ];
-    for (const [w, h, seed, x, y] of frames) {
-      const f = buildFrame(w, h, paintingTexture(seed));
+    for (const [w, h, seed, x, y, photo] of frames) {
+      const f = buildFrame(w, h, paintingTexture(seed), M.gilt, photo);
       f.position.set(x, y, ROOM.back + 0.04);
       scene.add(f);
     }
